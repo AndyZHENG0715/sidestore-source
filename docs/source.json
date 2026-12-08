@@ -1,0 +1,128 @@
+{
+  "name": "Andy's Apps",
+  "identifier": "com.andyzheng.sidestore",
+  "subtitle": "Personal sideload feed. IPA binaries stay on upstream GitHub Releases.",
+  "description": "Unofficial personal SideStore source. Download URLs point at official upstream release assets; this repo only hosts source.json and icons. Do not add apps that already publish their own official SideStore source.",
+  "website": "https://github.com/AndyZHENG0715/sidestore-source",
+  "tintColor": "#2F6FED",
+  "sourceURL": "https://andyzheng0715.github.io/sidestore-source/source.json",
+  "apps": [
+    {
+      "name": "iCTRL Runner",
+      "bundleIdentifier": "com.openminis.ictrl.uitests.xctrunner",
+      "developerName": "OpenMinis",
+      "subtitle": "Required iCTRL automation engine (XCUITest runner).",
+      "localizedDescription": "Required. Long-lived XCUITest runner that exposes iCTRL's JSON-RPC API (default port 8200). Needs a mounted Developer Disk Image (Xcode, StikDebug, or the iCTRL companion app) and a current SideStore that signs nested .xctest. Upstream: https://github.com/OpenMinis/iCTRL This source links official release assets; it does not redistribute IPAs.",
+      "iconURL": "https://andyzheng0715.github.io/sidestore-source/assets/icons/com.openminis.ictrl.uitests.xctrunner.png",
+      "tintColor": "#0A84FF",
+      "category": "developer",
+      "versions": [
+        {
+          "version": "1.0",
+          "buildVersion": "1",
+          "date": "2026-10-26T15:06:32+00:00",
+          "localizedDescription": "Upstream v1.98.16 (stable). An AI-friendly iOS/iPadOS automation service. Tell your agent *\"My iPhone is running iCTRL at <ip>:8200 — figure out how to drive it.\"* and it reads the on-device manual and takes it from there. Works with any agent that can make HTTP reque Info.plist version is 1.0 (build 1); GitHub tag is v1.98.16.",
+          "downloadURL": "https://github.com/OpenMinis/iCTRL/releases/download/v1.98.16/iCTRLUITests-Runner.ipa",
+          "size": 1678644,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "permissions": [
+        {
+          "type": "photos",
+          "usageDescription": "Access is necessary for automated testing."
+        },
+        {
+          "type": "camera",
+          "usageDescription": "Access is necessary for automated testing."
+        },
+        {
+          "type": "location",
+          "usageDescription": "Access is necessary for automated testing."
+        },
+        {
+          "type": "contacts",
+          "usageDescription": "Access is necessary for automated testing."
+        },
+        {
+          "type": "reminders",
+          "usageDescription": "Access is necessary for automated testing."
+        },
+        {
+          "type": "music",
+          "usageDescription": "Access is necessary for automated testing."
+        },
+        {
+          "type": "microphone",
+          "usageDescription": "Access is necessary for automated testing."
+        },
+        {
+          "type": "speech-recognition",
+          "usageDescription": "Access is necessary for automated testing."
+        },
+        {
+          "type": "bluetooth",
+          "usageDescription": "Access is necessary for automated testing."
+        },
+        {
+          "type": "network",
+          "usageDescription": "Access is necessary for automated testing."
+        },
+        {
+          "type": "calendars",
+          "usageDescription": "Access is necessary for automated testing."
+        },
+        {
+          "type": "faceid",
+          "usageDescription": "Access is necessary for automated testing."
+        },
+        {
+          "type": "siri",
+          "usageDescription": "Access is necessary for automated testing."
+        },
+        {
+          "type": "motion",
+          "usageDescription": "Access is necessary for automated testing."
+        }
+      ],
+      "version": "1.0",
+      "versionDate": "2026-10-26T15:06:32+00:00",
+      "versionDescription": "Upstream v1.98.16 (stable). An AI-friendly iOS/iPadOS automation service. Tell your agent *\"My iPhone is running iCTRL at <ip>:8200 — figure out how to drive it.\"* and it reads the on-device manual and takes it from there. Works with any agent that can make HTTP reque Info.plist version is 1.0 (build 1); GitHub tag is v1.98.16.",
+      "downloadURL": "https://github.com/OpenMinis/iCTRL/releases/download/v1.98.16/iCTRLUITests-Runner.ipa",
+      "size": 1678644
+    },
+    {
+      "name": "iCTRL",
+      "bundleIdentifier": "com.openminis.ictrl",
+      "developerName": "OpenMinis",
+      "subtitle": "Mount DDI and manage the iCTRL runner on-device.",
+      "localizedDescription": "Optional companion for iCTRL. Mount the Developer Disk Image without a Mac, remount after reboot, start/stop the runner, and manage who can reach it. The automation engine itself is iCTRL Runner — install that too. Upstream: https://github.com/OpenMinis/iCTRL This source links official release assets; it does not redistribute IPAs.",
+      "iconURL": "https://andyzheng0715.github.io/sidestore-source/assets/icons/com.openminis.ictrl.png",
+      "tintColor": "#1C1C1E",
+      "category": "developer",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildVersion": "1",
+          "date": "2026-10-26T15:06:32+00:00",
+          "localizedDescription": "Upstream v1.98.16 (stable). An AI-friendly iOS/iPadOS automation service. Tell your agent *\"My iPhone is running iCTRL at <ip>:8200 — figure out how to drive it.\"* and it reads the on-device manual and takes it from there. Works with any agent that can make HTTP reque Info.plist version is 1.0.0 (build 1); GitHub tag is v1.98.16.",
+          "downloadURL": "https://github.com/OpenMinis/iCTRL/releases/download/v1.98.16/iCTRL.ipa",
+          "size": 8832078,
+          "minOSVersion": "16.0"
+        }
+      ],
+      "permissions": [
+        {
+          "type": "network",
+          "usageDescription": "iCTRL reaches this device's debug service through LocalDevVPN to mount the Developer Disk Image, and serves the automation API on your network."
+        }
+      ],
+      "version": "1.0.0",
+      "versionDate": "2026-10-26T15:06:32+00:00",
+      "versionDescription": "Upstream v1.98.16 (stable). An AI-friendly iOS/iPadOS automation service. Tell your agent *\"My iPhone is running iCTRL at <ip>:8200 — figure out how to drive it.\"* and it reads the on-device manual and takes it from there. Works with any agent that can make HTTP reque Info.plist version is 1.0.0 (build 1); GitHub tag is v1.98.16.",
+      "downloadURL": "https://github.com/OpenMinis/iCTRL/releases/download/v1.98.16/iCTRL.ipa",
+      "size": 8832078
+    }
+  ],
+  "news": []
+}

@@ -1,0 +1,25 @@
+# Secrets: commit .env.example only
+.env
+.env.*
+!.env.example
+
+# Local scratch (private files, drafts)
+tmp/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python / uv
+.cache/
+.venv/
+__pycache__/
+*.py[cod]
+.Python
+*.egg-info/
+dist/
+build/
+
+# Generator scratch
+docs/source.json.tmp
+*.ipa

@@ -1,0 +1,14 @@
+# Source-level metadata for the generated SideStore / AltStore feed.
+name: Andy's Apps
+identifier: com.andyzheng.sidestore
+subtitle: Personal sideload feed. IPA binaries stay on upstream GitHub Releases.
+description: >
+  Unofficial personal SideStore source. Download URLs point at official
+  upstream release assets; this repo only hosts source.json and icons.
+  Do not add apps that already publish their own official SideStore source.
+website: https://github.com/AndyZHENG0715/sidestore-source
+tintColor: "#2F6FED"
+
+# Used for iconURL / sourceURL once GitHub Pages is enabled.
+pagesBaseURL: https://andyzheng0715.github.io/sidestore-source
+sourceURL: https://andyzheng0715.github.io/sidestore-source/source.json

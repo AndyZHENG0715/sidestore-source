@@ -1,0 +1,35 @@
+# Companion app for mounting DDI / managing the runner on-device.
+# Official SideStore source: none found (OpenMinis ships unsigned IPAs on GitHub Releases only).
+id: ictrl
+enabled: true
+expectedBundleIdentifier: com.openminis.ictrl
+name: iCTRL
+developerName: OpenMinis
+subtitle: Mount DDI and manage the iCTRL runner on-device.
+localizedDescription: >
+  Optional companion for iCTRL. Mount the Developer Disk Image without a Mac,
+  remount after reboot, start/stop the runner, and manage who can reach it.
+  The automation engine itself is iCTRL Runner — install that too.
+  Upstream: https://github.com/OpenMinis/iCTRL
+  This source links official release assets; it does not redistribute IPAs.
+tintColor: "#1C1C1E"
+category: developer
+
+github:
+  owner: OpenMinis
+  repo: iCTRL
+
+channels:
+  stable:
+    enabled: true
+    asset: iCTRL.ipa
+    kind: latest
+  beta:
+    enabled: false
+    asset: iCTRL.ipa
+    kind: prerelease
+  nightly:
+    enabled: false
+    asset: iCTRL.ipa
+    kind: tag_prefix
+    tagPrefix: nightly

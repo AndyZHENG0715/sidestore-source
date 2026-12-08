@@ -1,0 +1,35 @@
+# Required XCUITest runner — the automation engine agents talk to.
+# Official SideStore source: none found.
+id: ictrl-runner
+enabled: true
+expectedBundleIdentifier: com.openminis.ictrl.uitests.xctrunner
+name: iCTRL Runner
+developerName: OpenMinis
+subtitle: Required iCTRL automation engine (XCUITest runner).
+localizedDescription: >
+  Required. Long-lived XCUITest runner that exposes iCTRL's JSON-RPC API
+  (default port 8200). Needs a mounted Developer Disk Image (Xcode, StikDebug,
+  or the iCTRL companion app) and a current SideStore that signs nested .xctest.
+  Upstream: https://github.com/OpenMinis/iCTRL
+  This source links official release assets; it does not redistribute IPAs.
+tintColor: "#0A84FF"
+category: developer
+
+github:
+  owner: OpenMinis
+  repo: iCTRL
+
+channels:
+  stable:
+    enabled: true
+    asset: iCTRLUITests-Runner.ipa
+    kind: latest
+  beta:
+    enabled: false
+    asset: iCTRLUITests-Runner.ipa
+    kind: prerelease
+  nightly:
+    enabled: false
+    asset: iCTRLUITests-Runner.ipa
+    kind: tag_prefix
+    tagPrefix: nightly

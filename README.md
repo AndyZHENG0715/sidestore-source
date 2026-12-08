@@ -1,0 +1,58 @@
+# sidestore-source
+
+Personal [SideStore](https://sidestore.io/) / AltStore-compatible app source for apps that do not ship their own official source.
+
+- Hosts **only** `source.json` + icons on GitHub Pages.
+- IPA `downloadURL`s point at official upstream GitHub Release assets (no IPA redistribution).
+- App list is configuration-driven under `apps/`.
+- Generator extracts bundle id, version, build, size and privacy usage strings from the real IPA.
+
+## Install (SideStore)
+
+After Pages is live:
+
+```text
+https://andyzheng0715.github.io/sidestore-source/source.json
+```
+
+SideStore → Sources → ＋ → paste that URL.
+
+## Current apps
+
+| App | Bundle ID | Upstream asset |
+| --- | --- | --- |
+| iCTRL Runner | `com.openminis.ictrl.uitests.xctrunner` | [OpenMinis/iCTRL](https://github.com/OpenMinis/iCTRL) `iCTRLUITests-Runner.ipa` |
+| iCTRL | `com.openminis.ictrl` | same repo `iCTRL.ipa` |
+
+Per-app channels (`stable` / `beta` / `nightly`) live in YAML. Only `stable` is enabled initially.
+
+## Setup / run / check
+
+Requires [uv](https://github.com/astral-sh/uv).
+
+```bash
+cd ~/Developer/projects/sidestore-source
+uv sync
+uv run generate-source
+uv run validate-source docs/source.json
+```
+
+## Add an app
+
+1. Confirm it has **no** official SideStore source (or set `hasOfficialSideStoreSource: true` to skip).
+2. Add `apps/<id>.yaml` (copy an existing file).
+3. Set `github.owner/repo`, channel `asset` names, and optionally `expectedBundleIdentifier`.
+4. Run `uv run generate-source`.
+
+## Automation
+
+`.github/workflows/update-source.yml` runs every 6 hours and on `workflow_dispatch`. It regenerates `docs/source.json`, keeps the previous file if upstream fails, and commits only when the output changes.
+
+## Notes
+
+- Upstream iCTRL release tags (e.g. `v1.98.16`) may not match `CFBundleShortVersionString` inside the IPA. SideStore update detection follows the Info.plist version; version notes record both.
+- Free Apple ID + SideStore still has the 3-app limit; Runner is required, companion iCTRL is optional if you mount the DDI another way.
+
+## License
+
+[MIT](LICENSE). Upstream IPA binaries remain under their own licenses; this repo does not redistribute them.

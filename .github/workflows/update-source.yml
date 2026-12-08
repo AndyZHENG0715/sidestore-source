@@ -1,0 +1,57 @@
+name: Update SideStore source
+
+on:
+  schedule:
+    # Every 6 hours
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-sidestore-source
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Sync dependencies
+        run: uv sync
+
+      - name: Generate source.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          uv run generate-source --root .
+          code=$?
+          set -e
+          # 0 = wrote new file, 2 = upstream/gen failed but previous source preserved
+          if [ "$code" -eq 2 ]; then
+            echo "Upstream check failed; kept previous docs/source.json"
+            exit 0
+          fi
+          exit "$code"
+
+      - name: Validate source.json
+        run: uv run validate-source docs/source.json
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- docs/source.json assets/icons/
+          if git diff --cached --quiet; then
+            echo "source unchanged"
+            exit 0
+          fi
+          git commit -m "chore: refresh SideStore source from upstream releases"
+          git push
