@@ -8,6 +8,7 @@ and versions follow [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Published GitHub Pages site from `docs/` with live `source.json`.
 - Personal SideStore / AltStore source generator (`uv run generate-source`).
 - App configs for OpenMinis iCTRL companion + XCUITest runner (stable channel).
 - GitHub Actions workflow: refresh every 6 hours / workflow_dispatch; preserve last valid source on upstream failure; commit only when output changes.

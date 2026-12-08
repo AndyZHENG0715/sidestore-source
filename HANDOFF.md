@@ -2,7 +2,7 @@
 
 Current state only. Overwrite stale content instead of appending; history lives in git and CHANGELOG.md.
 
-Updated: 2026-12-08 15:32 HKT. Uncommitted changes left behind: none
+Updated: 2026-12-08 15:34 HKT. Uncommitted changes left behind: none
 
 ## Goals
 
@@ -11,27 +11,28 @@ Updated: 2026-12-08 15:32 HKT. Uncommitted changes left behind: none
 
 ## State
 
-- Project at `~/Developer/projects/sidestore-source`.
-- Generator + validation work; `docs/source.json` targets OpenMinis/iCTRL `v1.98.16` assets.
-- `project-template` applied (`ff2ea5f`, 2026-12-08).
-- Publishing public repo + GitHub Pages.
+- Public repo: https://github.com/AndyZHENG0715/sidestore-source
+- Pages: https://andyzheng0715.github.io/sidestore-source/ (source.json live)
+- Icons served from `docs/assets/icons/` (Pages root is `/docs`).
+- SideStore add URL: https://andyzheng0715.github.io/sidestore-source/source.json
 
 ## Verification
 
 - `uv run validate-source docs/source.json` — OK
-- Live SideStore install from Pages URL — pending after Pages deploy
-- Upstream Info.plist versions vs GitHub tag `v1.98.16` — documented in version notes
+- Pages `source.json` HTTP 200 — OK
+- Pages icons — fixing path under docs/
+- SideStore client install — not verified on device yet
 
 ## Recent changes
 
-- Scaffolded generator, app YAML, Actions workflow, docs site files.
-- Applied project-template structure.
+- Published public repo + GitHub Pages from `/docs`.
+- Moved icons under `docs/assets/icons/` so Pages can serve them.
 
 ## Next steps
 
-- Confirm Pages serves `source.json`.
-- Add the URL in SideStore and install Runner (+ optional iCTRL).
+- Add the source URL in SideStore and install Runner (+ optional iCTRL).
+- Confirm icons render in SideStore after Pages rebuild.
 
 ## Open questions and blockers
 
-- Free Apple ID still limits concurrent sideloaded apps to 3 (SideStore + Runner + optional iCTRL).
+- Free Apple ID 3-app limit (SideStore + Runner + optional iCTRL).

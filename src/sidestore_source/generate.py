@@ -101,7 +101,7 @@ def build_app(cfg: dict, *, root: Path, pages_base: str, token: str | None, cach
         meta = fetch_and_inspect(
             asset["browser_download_url"], cache_path, token=token, icon_out=tmp_icon
         )
-        icon_path = root / "assets" / "icons" / f"{meta['bundleIdentifier']}.png"
+        icon_path = root / "docs" / "assets" / "icons" / f"{meta['bundleIdentifier']}.png"
         icon_path.parent.mkdir(parents=True, exist_ok=True)
         if tmp_icon.exists():
             tmp_icon.replace(icon_path)
