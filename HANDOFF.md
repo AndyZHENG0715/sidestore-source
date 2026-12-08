@@ -2,7 +2,7 @@
 
 Current state only. Overwrite stale content instead of appending; history lives in git and CHANGELOG.md.
 
-Updated: 2026-12-09 01:29 HKT. Uncommitted changes left behind: none after the accompanying commit.
+Updated: 2026-12-09 01:30 HKT. Uncommitted changes left behind: none after the accompanying commit.
 
 ## Goals
 
@@ -26,7 +26,8 @@ Updated: 2026-12-09 01:29 HKT. Uncommitted changes left behind: none after the a
 - `uv run generate-source --root .` — OK (3 apps, 2 news)
 - `uv run validate-source docs/source.json` — OK
 - DSH Go IPA SHA-256 matches upstream asset digest; metadata and icon extracted from actual IPA.
-- Prior Pages deployment: https://github.com/AndyZHENG0715/sidestore-source/actions/runs/48117416182 — success. New preview-policy deployment pending verification.
+- Actions run https://github.com/AndyZHENG0715/sidestore-source/actions/runs/48118893176 — build and deploy success.
+- Live Pages JSON matches the locally verified generated source; the current iOS IPA and other apps remain unchanged.
 - On-device DSH Go installation remains unverified.
 
 ## Recent changes
