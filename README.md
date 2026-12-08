@@ -23,6 +23,7 @@ SideStore → Sources → ＋ → paste that URL.
 | --- | --- | --- |
 | iCTRL Runner | `com.openminis.ictrl.uitests.xctrunner` | [OpenMinis/iCTRL](https://github.com/OpenMinis/iCTRL) `iCTRLUITests-Runner.ipa` |
 | iCTRL | `com.openminis.ictrl` | same repo `iCTRL.ipa` |
+| DSH Go | `io.github.ccch1mneyyy.dshgo` | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) `dsh-go-*-ios-unsigned.ipa` |
 
 Per-app channels (`stable` / `beta` / `nightly`) live in YAML. Only `stable` is enabled initially.
 
@@ -41,12 +42,14 @@ uv run validate-source docs/source.json
 
 1. Confirm it has **no** official SideStore source (or set `hasOfficialSideStoreSource: true` to skip).
 2. Add `apps/<id>.yaml` (copy an existing file).
-3. Set `github.owner/repo`, channel `asset` names, and optionally `expectedBundleIdentifier`.
-4. Run `uv run generate-source`.
+3. Set `github.owner/repo`, channel `asset` (exact name) or `assetPattern` (case-sensitive glob for versioned names), and optionally `expectedBundleIdentifier`.
+   Pattern channels select the newest matching release of the requested kind; releases without the matching platform asset are skipped, and ambiguous matches fail safely.
+4. Optionally set `includeReleaseNotes: false` when the upstream release notes are not applicable to iOS.
+5. Run `uv run generate-source`.
 
 ## Automation
 
-`.github/workflows/update-source.yml` runs every 6 hours and on `workflow_dispatch`. It:
+`.github/workflows/update-source.yml` runs every 6 hours, on `workflow_dispatch`, and on pushes to main that change app configs or generator code. It:
 
 1. Regenerates `docs/source.json` (keeps the previous file if upstream fails)
 2. Commits only when the output changes

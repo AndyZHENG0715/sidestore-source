@@ -1,0 +1,27 @@
+# No official SideStore-compatible source found in the upstream repository.
+id: dsh-go
+enabled: true
+expectedBundleIdentifier: io.github.ccch1mneyyy.dshgo
+name: DSH Go
+developerName: ccch1mneyyy
+subtitle: Mobile AI agent client (experimental iOS port).
+localizedDescription: >
+  DSH Go is a mobile AI agent client. This entry follows stable upstream
+  releases that actually include an unsigned iOS IPA; Android-only releases
+  and DSH Run previews are not included. iOS capabilities may differ from
+  Android. Upstream: https://github.com/ccch1mneyyy/dsh-Go
+  This source links official release assets; it does not redistribute IPAs.
+tintColor: "#242424"
+category: utilities
+# Upstream release notes start with Android-only installation directions.
+includeReleaseNotes: false
+
+github:
+  owner: ccch1mneyyy
+  repo: dsh-Go
+
+channels:
+  stable:
+    enabled: true
+    assetPattern: "dsh-go-*-ios-unsigned.ipa"
+    kind: latest

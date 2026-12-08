@@ -8,6 +8,74 @@
   "sourceURL": "https://andyzheng0715.github.io/sidestore-source/source.json",
   "apps": [
     {
+      "name": "DSH Go",
+      "bundleIdentifier": "io.github.ccch1mneyyy.dshgo",
+      "developerName": "ccch1mneyyy",
+      "subtitle": "Mobile AI agent client (experimental iOS port).",
+      "localizedDescription": "DSH Go is a mobile AI agent client. This entry follows stable upstream releases that actually include an unsigned iOS IPA; Android-only releases and DSH Run previews are not included. iOS capabilities may differ from Android. Upstream: https://github.com/ccch1mneyyy/dsh-Go This source links official release assets; it does not redistribute IPAs.",
+      "iconURL": "https://andyzheng0715.github.io/sidestore-source/assets/icons/io.github.ccch1mneyyy.dshgo.png",
+      "tintColor": "#242424",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.7.0",
+          "buildVersion": "1",
+          "date": "2026-12-05T17:22:01+00:00",
+          "localizedDescription": "Upstream v1.7.0 (stable).",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.7.0/dsh-go-1.7.0-ios-unsigned.ipa",
+          "size": 137297465,
+          "minOSVersion": "15.0"
+        }
+      ],
+      "permissions": [
+        {
+          "type": "photos",
+          "usageDescription": "Picks images to send to DSH as attachments."
+        },
+        {
+          "type": "camera",
+          "usageDescription": "Takes photos to send to DSH as attachments."
+        },
+        {
+          "type": "location",
+          "usageDescription": "Reads your location for requests you approve. If you enable background location protection, location updates support active on-device tasks; the protection feature does not store or send coordinates."
+        },
+        {
+          "type": "contacts",
+          "usageDescription": "Looks up or adds contacts when you approve a request from the on-device engine."
+        },
+        {
+          "type": "reminders",
+          "usageDescription": "Reads or changes reminders when you approve a request from the on-device engine."
+        },
+        {
+          "type": "microphone",
+          "usageDescription": "Used for voice input."
+        },
+        {
+          "type": "speech-recognition",
+          "usageDescription": "Turns voice input into text. Where the phone can't do it by itself, the audio goes to Apple's speech service."
+        },
+        {
+          "type": "network",
+          "usageDescription": "Connects to DSH hosts you choose and, when enabled, this iPhone's local developer service for phone control."
+        },
+        {
+          "type": "calendars",
+          "usageDescription": "Opens the calendar editor when you approve adding an event."
+        },
+        {
+          "type": "background-audio",
+          "usageDescription": "App declares the audio background mode."
+        }
+      ],
+      "version": "1.7.0",
+      "versionDate": "2026-12-05T17:22:01+00:00",
+      "versionDescription": "Upstream v1.7.0 (stable).",
+      "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.7.0/dsh-go-1.7.0-ios-unsigned.ipa",
+      "size": 137297465
+    },
+    {
       "name": "iCTRL Runner",
       "bundleIdentifier": "com.openminis.ictrl.uitests.xctrunner",
       "developerName": "OpenMinis",

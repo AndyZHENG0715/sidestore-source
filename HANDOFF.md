@@ -2,39 +2,43 @@
 
 Current state only. Overwrite stale content instead of appending; history lives in git and CHANGELOG.md.
 
-Updated: 2026-12-08 15:40 HKT. Uncommitted changes left behind: none
+Updated: 2026-12-09 01:21 HKT. Uncommitted changes left behind: none after the accompanying commit.
 
 ## Goals
 
-1. Keep the personal SideStore source deployable even when Actions commits with `GITHUB_TOKEN`.
+1. Keep the personal SideStore source deployable and automatically follow official upstream iOS release assets.
 2. Surface upstream IPA refreshes when Info.plist version/build do not change.
 
 ## State
 
-- Public repo: https://github.com/AndyZHENG0715/sidestore-source
-- SideStore URL: https://andyzheng0715.github.io/sidestore-source/source.json
-- Pages `build_type`: `workflow` (Actions `upload-pages-artifact` + `deploy-pages`).
-- Stale embedded-version news is live for iCTRL + Runner (`v1.98.16`, Info.plist still `1.0` / `1.0.0` build `1`).
+- Repo: https://github.com/AndyZHENG0715/sidestore-source
+- SideStore URL (unchanged): https://andyzheng0715.github.io/sidestore-source/source.json
+- Pages uses Actions deployment; scheduled refresh every 6 hours.
+- Generated source has DSH Go (v1.7.0, embedded 1.7.0/build 1, bundle `io.github.ccch1mneyyy.dshgo`), iCTRL Runner and iCTRL.
+- DSH Go tracks the newest stable release that has exactly one matching iOS asset; no Android-only releases or DSH Run previews. The source points directly to upstream IPAs.
+- Existing stale-version notices for iCTRL and Runner remain unchanged.
 
 ## Verification
 
+- `uv sync --locked` — OK
+- `uv run python -m sidestore_source.github_test` — OK (versioned filename, Android-only release, draft/prerelease, ambiguity, exact name)
 - `uv run python -m sidestore_source.news_test` — OK
-- Seeded previous URLs as `v1.98.15`, regenerated — 2 news items; versions not fabricated — OK
+- `uv run generate-source --root .` — OK (3 apps, 2 news)
 - `uv run validate-source docs/source.json` — OK
-- Actions run https://github.com/AndyZHENG0715/sidestore-source/actions/runs/48012571671 — build+deploy success
-- Live Pages `source.json` shows 2 apps + 2 news — OK
-- SideStore on-device install — not verified
+- DSH Go IPA SHA-256 matches upstream asset digest; metadata and icon extracted from actual IPA.
+- New Pages deployment and on-device DSH Go installation are pending verification.
 
 ## Recent changes
 
-- Switched Pages publishing to Actions deployment.
-- Added stale embedded-version news detection.
+- Added DSH Go stable iOS config with versioned asset matching.
+- Added push-triggered refresh/deploy and regression checks to the existing Actions workflow.
 
 ## Next steps
 
-- Add the source URL in SideStore and install Runner (+ optional iCTRL).
+- Verify the new Pages deployment serves all 3 apps and DSH Go's icon.
+- Test DSH Go installation in SideStore; iOS capabilities may differ from Android.
 
 ## Open questions and blockers
 
-- Free Apple ID 3-app limit (SideStore + Runner + optional iCTRL).
+- Free Apple ID app/extension limits may affect installation.
 - Node 20 deprecation warnings on Actions runners (cosmetic for now).

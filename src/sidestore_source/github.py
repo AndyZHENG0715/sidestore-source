@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+from fnmatch import fnmatchcase
 from typing import Any
 from urllib.error import HTTPError
 from urllib.parse import urlencode
@@ -42,13 +43,30 @@ def list_releases(owner: str, repo: str, *, token: str | None = None, per_page: 
     return api_get(f"/repos/{owner}/{repo}/releases", token=token, query={"per_page": per_page})
 
 
-def find_asset(release: dict, asset_name: str) -> dict:
-    for asset in release.get("assets") or []:
-        if asset.get("name") == asset_name:
-            return asset
-    names = [a.get("name") for a in (release.get("assets") or [])]
+def find_asset(
+    release: dict, asset_name: str | None = None, *, asset_pattern: str | None = None
+) -> dict:
+    if bool(asset_name) == bool(asset_pattern):
+        raise ValueError("Specify exactly one of asset or assetPattern")
+    assets = release.get("assets") or []
+    matches = [
+        asset for asset in assets
+        if (
+            fnmatchcase(asset.get("name") or "", asset_pattern)
+            if asset_pattern else asset.get("name") == asset_name
+        )
+    ]
+    if len(matches) == 1:
+        return matches[0]
+    names = [a.get("name") for a in assets]
+    selector = asset_pattern or asset_name
+    if matches:
+        raise RuntimeError(
+            f"Release {release.get('tag_name')!r} has ambiguous asset selector {selector!r}: "
+            f"{[a.get('name') for a in matches]}"
+        )
     raise RuntimeError(
-        f"Release {release.get('tag_name')!r} has no asset {asset_name!r}. Assets: {names}"
+        f"Release {release.get('tag_name')!r} has no asset {selector!r}. Assets: {names}"
     )
 
 
@@ -57,8 +75,18 @@ def resolve_channel_release(
     *,
     kind: str,
     tag_prefix: str | None = None,
+    asset_pattern: str | None = None,
 ) -> dict:
     published = [r for r in releases if not r.get("draft")]
+    if asset_pattern:
+        # Multi-platform projects may release a version without an iOS asset.
+        published = [
+            r for r in published
+            if any(
+                fnmatchcase(a.get("name") or "", asset_pattern)
+                for a in (r.get("assets") or [])
+            )
+        ]
     if kind == "latest":
         for r in published:
             if not r.get("prerelease"):

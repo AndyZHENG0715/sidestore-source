@@ -7,6 +7,15 @@ on:
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "apps/**"
+      - "src/**"
+      - "source.yaml"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/update-source.yml"
 
 concurrency:
   group: update-sidestore-source
@@ -31,6 +40,11 @@ jobs:
 
       - name: Sync dependencies
         run: uv sync
+
+      - name: Run regression checks
+        run: |
+          uv run python -m sidestore_source.github_test
+          uv run python -m sidestore_source.news_test
 
       - name: Generate source.json
         id: generate

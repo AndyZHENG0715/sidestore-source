@@ -70,11 +70,13 @@ def release_date(release: dict) -> str:
     return raw.replace("Z", "+00:00") if raw.endswith("Z") else raw
 
 
-def build_version_entry(*, meta: dict, asset: dict, release: dict, channel: str) -> dict:
+def build_version_entry(
+    *, meta: dict, asset: dict, release: dict, channel: str, include_release_notes: bool = True
+) -> dict:
     tag = release.get("tag_name") or ""
     body = (release.get("body") or "").strip()
     parts = [f"Upstream {tag} ({channel})."]
-    if body:
+    if body and include_release_notes:
         first = next((ln.strip() for ln in body.splitlines() if ln.strip()), "")
         if first:
             parts.append(first[:240])
@@ -124,9 +126,10 @@ def build_app(
             releases,
             kind=ch.get("kind", "latest"),
             tag_prefix=ch.get("tagPrefix"),
+            asset_pattern=ch.get("assetPattern"),
         )
-        asset_name = ch["asset"]
-        asset = find_asset(release, asset_name)
+        asset = find_asset(release, ch.get("asset"), asset_pattern=ch.get("assetPattern"))
+        asset_name = asset["name"]
         tag = release.get("tag_name") or "unknown"
         cache_path = cache_dir / owner / repo / tag / asset_name
         tmp_icon = cache_path.with_suffix(cache_path.suffix + ".icon.png")
@@ -138,7 +141,10 @@ def build_app(
         if tmp_icon.exists():
             tmp_icon.replace(icon_path)
         versions.append(
-            build_version_entry(meta=meta, asset=asset, release=release, channel=channel)
+            build_version_entry(
+                meta=meta, asset=asset, release=release, channel=channel,
+                include_release_notes=cfg.get("includeReleaseNotes", True),
+            )
         )
         if latest_meta is None:
             latest_meta = meta
