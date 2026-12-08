@@ -87,6 +87,10 @@ def resolve_channel_release(
                 for a in (r.get("assets") or [])
             )
         ]
+    if kind == "latest_compatible":
+        if published:
+            return published[0]
+        raise RuntimeError("No published release with matching asset found")
     if kind == "latest":
         for r in published:
             if not r.get("prerelease"):

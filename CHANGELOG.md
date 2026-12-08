@@ -21,6 +21,8 @@ and versions follow [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- DSH Go follows the newest compatible iOS build, including prereleases, while skipping Android-only releases, the separate DSH Run app and mismatched bundle IDs.
+
 - Refresh/deploy on pushes that change app configs or generator code, in addition to scheduled/manual runs.
 
 - Pages publishing moved from branch `/docs` to explicit Actions deployment (`configure-pages` / `upload-pages-artifact` / `deploy-pages`) so `GITHUB_TOKEN` commits still update the site.

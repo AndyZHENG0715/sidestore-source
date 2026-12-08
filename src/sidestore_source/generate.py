@@ -117,39 +117,58 @@ def build_app(
     latest_release: dict | None = None
     latest_channel: str | None = None
     channels = cfg.get("channels") or {}
+    expected = cfg.get("expectedBundleIdentifier")
 
     for channel in CHANNEL_ORDER:
         ch = channels.get(channel) or {}
         if not ch.get("enabled"):
             continue
-        release = resolve_channel_release(
-            releases,
-            kind=ch.get("kind", "latest"),
-            tag_prefix=ch.get("tagPrefix"),
-            asset_pattern=ch.get("assetPattern"),
-        )
-        asset = find_asset(release, ch.get("asset"), asset_pattern=ch.get("assetPattern"))
-        asset_name = asset["name"]
-        tag = release.get("tag_name") or "unknown"
-        cache_path = cache_dir / owner / repo / tag / asset_name
-        tmp_icon = cache_path.with_suffix(cache_path.suffix + ".icon.png")
-        meta = fetch_and_inspect(
-            asset["browser_download_url"], cache_path, token=token, icon_out=tmp_icon
-        )
+        kind = ch.get("kind", "latest")
+        if kind == "latest_compatible" and not expected:
+            raise ValueError(f"{cfg['id']}: latest_compatible requires expectedBundleIdentifier")
+        candidates = releases
+        while True:
+            release = resolve_channel_release(
+                candidates,
+                kind=kind,
+                tag_prefix=ch.get("tagPrefix"),
+                asset_pattern=ch.get("assetPattern"),
+            )
+            asset = find_asset(release, ch.get("asset"), asset_pattern=ch.get("assetPattern"))
+            asset_name = asset["name"]
+            tag = release.get("tag_name") or "unknown"
+            cache_path = cache_dir / owner / repo / tag / asset_name
+            tmp_icon = cache_path.with_suffix(cache_path.suffix + ".icon.png")
+            meta = fetch_and_inspect(
+                asset["browser_download_url"], cache_path, token=token, icon_out=tmp_icon
+            )
+            if kind != "latest_compatible" or meta["bundleIdentifier"] == expected:
+                break
+            # A different app is not an update, even if the filename matches.
+            print(
+                f"skip {cfg['id']} {tag}: expected bundle id {expected}, "
+                f"got {meta['bundleIdentifier']}",
+                file=sys.stderr,
+            )
+            tmp_icon.unlink(missing_ok=True)
+            candidates = [r for r in candidates if r is not release]
+        release_channel = (
+            "preview" if release.get("prerelease") else "stable"
+        ) if kind == "latest_compatible" else channel
         icon_path = root / "docs" / "assets" / "icons" / f"{meta['bundleIdentifier']}.png"
         icon_path.parent.mkdir(parents=True, exist_ok=True)
         if tmp_icon.exists():
             tmp_icon.replace(icon_path)
         versions.append(
             build_version_entry(
-                meta=meta, asset=asset, release=release, channel=channel,
+                meta=meta, asset=asset, release=release, channel=release_channel,
                 include_release_notes=cfg.get("includeReleaseNotes", True),
             )
         )
         if latest_meta is None:
             latest_meta = meta
             latest_release = release
-            latest_channel = channel
+            latest_channel = release_channel
 
     if not versions or latest_meta is None or latest_release is None or latest_channel is None:
         raise RuntimeError(f"{cfg['id']}: no enabled channels produced versions")
@@ -165,7 +184,6 @@ def build_app(
     versions = deduped
 
     bundle_id = latest_meta["bundleIdentifier"]
-    expected = cfg.get("expectedBundleIdentifier")
     if expected and expected != bundle_id:
         raise RuntimeError(f"{cfg['id']}: expected bundle id {expected}, got {bundle_id}")
 

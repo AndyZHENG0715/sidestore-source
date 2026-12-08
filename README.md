@@ -25,7 +25,7 @@ SideStore → Sources → ＋ → paste that URL.
 | iCTRL | `com.openminis.ictrl` | same repo `iCTRL.ipa` |
 | DSH Go | `io.github.ccch1mneyyy.dshgo` | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) `dsh-go-*-ios-unsigned.ipa` |
 
-Per-app channels (`stable` / `beta` / `nightly`) live in YAML. Only `stable` is enabled initially.
+Per-app channels (`stable` / `beta` / `nightly`) live in YAML. iCTRL uses the stable channel; DSH Go uses the newest compatible Go release, including previews. It keeps the same bundle ID and never switches to the separate DSH Run app.
 
 ## Setup / run / check
 
@@ -44,6 +44,7 @@ uv run validate-source docs/source.json
 2. Add `apps/<id>.yaml` (copy an existing file).
 3. Set `github.owner/repo`, channel `asset` (exact name) or `assetPattern` (case-sensitive glob for versioned names), and optionally `expectedBundleIdentifier`.
    Pattern channels select the newest matching release of the requested kind; releases without the matching platform asset are skipped, and ambiguous matches fail safely.
+   The `latest_compatible` kind includes prereleases and requires `expectedBundleIdentifier`: candidates with a different embedded bundle ID are skipped, so the newest matching app can be selected without replacing its identity.
 4. Optionally set `includeReleaseNotes: false` when the upstream release notes are not applicable to iOS.
 5. Run `uv run generate-source`.
 
