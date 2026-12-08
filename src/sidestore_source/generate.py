@@ -6,11 +6,13 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import yaml
 
 from .github import find_asset, list_releases, resolve_channel_release
 from .ipa import fetch_and_inspect
+from .news import stale_embedded_version_news
 from .permissions import sidestore_permissions
 from .validate import load_schema, validate_source
 
@@ -23,6 +25,26 @@ def load_yaml(path: Path) -> dict:
     if not isinstance(data, dict):
         raise ValueError(f"{path} must be a mapping")
     return data
+
+
+def load_previous_source(path: Path) -> dict | None:
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text())
+    except json.JSONDecodeError:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def previous_app_version(previous: dict | None, bundle_identifier: str) -> dict | None:
+    if not previous:
+        return None
+    for app in previous.get("apps") or []:
+        if app.get("bundleIdentifier") == bundle_identifier:
+            versions = app.get("versions") or []
+            return versions[0] if versions else None
+    return None
 
 
 def load_app_configs(apps_dir: Path) -> list[dict]:
@@ -74,13 +96,24 @@ def build_version_entry(*, meta: dict, asset: dict, release: dict, channel: str)
     return entry
 
 
-def build_app(cfg: dict, *, root: Path, pages_base: str, token: str | None, cache_dir: Path) -> dict:
+def build_app(
+    cfg: dict,
+    *,
+    root: Path,
+    pages_base: str,
+    token: str | None,
+    cache_dir: Path,
+    previous_source: dict | None,
+) -> tuple[dict, list[dict[str, Any]]]:
     owner = cfg["github"]["owner"]
     repo = cfg["github"]["repo"]
     releases = list_releases(owner, repo, token=token)
 
     versions: list[dict] = []
+    news_items: list[dict[str, Any]] = []
     latest_meta: dict | None = None
+    latest_release: dict | None = None
+    latest_channel: str | None = None
     channels = cfg.get("channels") or {}
 
     for channel in CHANNEL_ORDER:
@@ -96,7 +129,6 @@ def build_app(cfg: dict, *, root: Path, pages_base: str, token: str | None, cach
         asset = find_asset(release, asset_name)
         tag = release.get("tag_name") or "unknown"
         cache_path = cache_dir / owner / repo / tag / asset_name
-        # Inspect once; icon path uses bundle id from IPA metadata.
         tmp_icon = cache_path.with_suffix(cache_path.suffix + ".icon.png")
         meta = fetch_and_inspect(
             asset["browser_download_url"], cache_path, token=token, icon_out=tmp_icon
@@ -105,11 +137,15 @@ def build_app(cfg: dict, *, root: Path, pages_base: str, token: str | None, cach
         icon_path.parent.mkdir(parents=True, exist_ok=True)
         if tmp_icon.exists():
             tmp_icon.replace(icon_path)
-        versions.append(build_version_entry(meta=meta, asset=asset, release=release, channel=channel))
+        versions.append(
+            build_version_entry(meta=meta, asset=asset, release=release, channel=channel)
+        )
         if latest_meta is None:
             latest_meta = meta
+            latest_release = release
+            latest_channel = channel
 
-    if not versions or latest_meta is None:
+    if not versions or latest_meta is None or latest_release is None or latest_channel is None:
         raise RuntimeError(f"{cfg['id']}: no enabled channels produced versions")
 
     deduped: list[dict] = []
@@ -126,6 +162,24 @@ def build_app(cfg: dict, *, root: Path, pages_base: str, token: str | None, cach
     expected = cfg.get("expectedBundleIdentifier")
     if expected and expected != bundle_id:
         raise RuntimeError(f"{cfg['id']}: expected bundle id {expected}, got {bundle_id}")
+
+    prev = previous_app_version(previous_source, bundle_id)
+    item = stale_embedded_version_news(
+        app_name=str(cfg.get("name") or latest_meta["name"]),
+        bundle_identifier=bundle_id,
+        previous_version=prev,
+        new_version=versions[0],
+        release=latest_release,
+        channel=latest_channel,
+    )
+    if item:
+        news_items.append({k: v for k, v in item.items() if v is not None})
+        print(
+            f"news: {bundle_id} same Info.plist "
+            f"{versions[0]['version']}/{versions[0]['buildVersion']} "
+            f"but new upstream asset → notify",
+            file=sys.stderr,
+        )
 
     info = latest_meta["info"]
     app = {
@@ -147,19 +201,53 @@ def build_app(cfg: dict, *, root: Path, pages_base: str, token: str | None, cach
     }
     if cfg.get("beta"):
         app["beta"] = True
-    return {k: v for k, v in app.items() if v is not None}
+    return {k: v for k, v in app.items() if v is not None}, news_items
 
 
-def generate(root: Path, *, token: str | None = None) -> dict:
+def merge_news(static_news: list, generated: list[dict], previous: dict | None) -> list[dict]:
+    """Static YAML news + new stale-version notices; keep prior auto notices for current tags."""
+    by_id: dict[str, dict] = {}
+    for item in static_news or []:
+        if isinstance(item, dict) and item.get("identifier"):
+            by_id[str(item["identifier"])] = item
+    # Retain previous auto-generated stale notices so identifiers stay stable
+    for item in (previous or {}).get("news") or []:
+        ident = str(item.get("identifier") or "")
+        if ident.startswith("upstream-stale-"):
+            by_id[ident] = item
+    for item in generated:
+        by_id[str(item["identifier"])] = item
+    # Prefer generated/current order: static first, then auto by date desc
+    static_ids = {str(i.get("identifier")) for i in (static_news or []) if isinstance(i, dict)}
+    static_out = [by_id[i] for i in static_ids if i in by_id]
+    auto_out = [v for k, v in by_id.items() if k not in static_ids]
+    auto_out.sort(key=lambda n: str(n.get("date") or ""), reverse=True)
+    return static_out + auto_out
+
+
+def generate(root: Path, *, token: str | None = None, previous_path: Path | None = None) -> dict:
     source_cfg = load_yaml(root / "source.yaml")
     pages_base = source_cfg["pagesBaseURL"]
+    out_path = previous_path or (root / "docs" / "source.json")
+    previous = load_previous_source(out_path)
+
     apps = []
+    generated_news: list[dict] = []
     cache_dir = root / ".cache" / "ipas"
     for cfg in load_app_configs(root / "apps"):
         print(f"building {cfg['id']} ...", file=sys.stderr)
-        apps.append(
-            build_app(cfg, root=root, pages_base=pages_base, token=token, cache_dir=cache_dir)
+        app, news = build_app(
+            cfg,
+            root=root,
+            pages_base=pages_base,
+            token=token,
+            cache_dir=cache_dir,
+            previous_source=previous,
         )
+        apps.append(app)
+        generated_news.extend(news)
+
+    news = merge_news(source_cfg.get("news") or [], generated_news, previous)
 
     source = {
         "name": source_cfg["name"],
@@ -170,7 +258,7 @@ def generate(root: Path, *, token: str | None = None) -> dict:
         "tintColor": source_cfg.get("tintColor"),
         "sourceURL": source_cfg.get("sourceURL"),
         "apps": apps,
-        "news": source_cfg.get("news") or [],
+        "news": news,
     }
     return {k: v for k, v in source.items() if v is not None}
 
@@ -194,7 +282,7 @@ def main(argv: list[str] | None = None) -> int:
     out = (args.out or (root / "docs" / "source.json")).resolve()
 
     try:
-        data = generate(root)
+        data = generate(root, previous_path=out)
         schema = load_schema(root / ".cache" / "sidestore-schema.json")
         errors = validate_source(data, schema)
         if errors:
@@ -207,7 +295,7 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         return 1
 
-    print(f"wrote {out} ({len(data['apps'])} apps)")
+    print(f"wrote {out} ({len(data['apps'])} apps, {len(data.get('news') or [])} news)")
     return 0
 
 

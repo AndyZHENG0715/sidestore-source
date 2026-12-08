@@ -124,5 +124,24 @@
       "size": 8832078
     }
   ],
-  "news": []
+  "news": [
+    {
+      "title": "iCTRL Runner: upstream v1.98.16",
+      "identifier": "upstream-stale-com.openminis.ictrl.uitests.xctrunner-v1.98.16",
+      "caption": "Upstream published v1.98.16 (stable) but the IPA Info.plist is still version 1.0 (build 1). SideStore will not offer a normal update — reinstall from this source to get the new binary.",
+      "date": "2026-10-26T15:06:32+00:00",
+      "notify": true,
+      "appID": "com.openminis.ictrl.uitests.xctrunner",
+      "url": "https://github.com/OpenMinis/iCTRL/releases/tag/v1.98.16"
+    },
+    {
+      "title": "iCTRL: upstream v1.98.16",
+      "identifier": "upstream-stale-com.openminis.ictrl-v1.98.16",
+      "caption": "Upstream published v1.98.16 (stable) but the IPA Info.plist is still version 1.0.0 (build 1). SideStore will not offer a normal update — reinstall from this source to get the new binary.",
+      "date": "2026-10-26T15:06:32+00:00",
+      "notify": true,
+      "appID": "com.openminis.ictrl",
+      "url": "https://github.com/OpenMinis/iCTRL/releases/tag/v1.98.16"
+    }
+  ]
 }

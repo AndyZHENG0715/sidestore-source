@@ -46,7 +46,17 @@ uv run validate-source docs/source.json
 
 ## Automation
 
-`.github/workflows/update-source.yml` runs every 6 hours and on `workflow_dispatch`. It regenerates `docs/source.json`, keeps the previous file if upstream fails, and commits only when the output changes.
+`.github/workflows/update-source.yml` runs every 6 hours and on `workflow_dispatch`. It:
+
+1. Regenerates `docs/source.json` (keeps the previous file if upstream fails)
+2. Commits only when the output changes
+3. Deploys `docs/` with **GitHub Actions Pages** (`upload-pages-artifact` + `deploy-pages`)
+
+Branch-based Pages is not used: commits made with `GITHUB_TOKEN` do not trigger those builds.
+
+### Stale Info.plist versions
+
+Some upstreams (including iCTRL) bump the GitHub release tag without changing `CFBundleShortVersionString` / `CFBundleVersion`. The generator never invents IPA version metadata. When it sees a new release asset with the same embedded version+build as the previous source entry, it adds a SideStore **news** item with `notify: true` so clients can surface a reinstall hint.
 
 ## Notes
 
