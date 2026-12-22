@@ -18,12 +18,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "2.2.0",
+          "version": "2.3.0",
           "buildVersion": "1",
-          "date": "2026-12-20T14:20:57+00:00",
-          "localizedDescription": "Upstream v2.2.0 (stable).",
-          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.2.0/dsh-go-2.2.0-ios-unsigned.ipa",
-          "size": 171337977,
+          "date": "2026-12-22T17:28:23+00:00",
+          "localizedDescription": "Upstream v2.3.0 (stable).",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.3.0/dsh-go-2.3.0-ios-unsigned.ipa",
+          "size": 171934776,
           "minOSVersion": "15.0"
         }
       ],
@@ -69,11 +69,11 @@
           "usageDescription": "App declares the audio background mode."
         }
       ],
-      "version": "2.2.0",
-      "versionDate": "2026-12-20T14:20:57+00:00",
-      "versionDescription": "Upstream v2.2.0 (stable).",
-      "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.2.0/dsh-go-2.2.0-ios-unsigned.ipa",
-      "size": 171337977
+      "version": "2.3.0",
+      "versionDate": "2026-12-22T17:28:23+00:00",
+      "versionDescription": "Upstream v2.3.0 (stable).",
+      "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.3.0/dsh-go-2.3.0-ios-unsigned.ipa",
+      "size": 171934776
     },
     {
       "name": "iCTRL Runner",
