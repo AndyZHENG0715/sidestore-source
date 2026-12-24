@@ -88,10 +88,10 @@
         {
           "version": "1.0",
           "buildVersion": "1",
-          "date": "2026-10-26T15:06:32+00:00",
-          "localizedDescription": "Upstream v1.98.16 (stable). An AI-friendly iOS/iPadOS automation service. Tell your agent *\"My iPhone is running iCTRL at <ip>:8200 — figure out how to drive it.\"* and it reads the on-device manual and takes it from there. Works with any agent that can make HTTP reque Info.plist version is 1.0 (build 1); GitHub tag is v1.98.16.",
-          "downloadURL": "https://github.com/OpenMinis/iCTRL/releases/download/v1.98.16/iCTRLUITests-Runner.ipa",
-          "size": 1678644,
+          "date": "2026-12-24T02:43:16+00:00",
+          "localizedDescription": "Upstream v1.98.26 (stable). An AI-friendly iOS/iPadOS automation service. Tell your agent *\"My iPhone is running iCTRL at <ip>:8200 — figure out how to drive it.\"* and it reads the on-device manual and takes it from there. Works with any agent that can make HTTP reque Info.plist version is 1.0 (build 1); GitHub tag is v1.98.26.",
+          "downloadURL": "https://github.com/OpenMinis/iCTRL/releases/download/v1.98.26/iCTRLUITests-Runner.ipa",
+          "size": 1891134,
           "minOSVersion": "17.0"
         }
       ],
@@ -154,10 +154,10 @@
         }
       ],
       "version": "1.0",
-      "versionDate": "2026-10-26T15:06:32+00:00",
-      "versionDescription": "Upstream v1.98.16 (stable). An AI-friendly iOS/iPadOS automation service. Tell your agent *\"My iPhone is running iCTRL at <ip>:8200 — figure out how to drive it.\"* and it reads the on-device manual and takes it from there. Works with any agent that can make HTTP reque Info.plist version is 1.0 (build 1); GitHub tag is v1.98.16.",
-      "downloadURL": "https://github.com/OpenMinis/iCTRL/releases/download/v1.98.16/iCTRLUITests-Runner.ipa",
-      "size": 1678644
+      "versionDate": "2026-12-24T02:43:16+00:00",
+      "versionDescription": "Upstream v1.98.26 (stable). An AI-friendly iOS/iPadOS automation service. Tell your agent *\"My iPhone is running iCTRL at <ip>:8200 — figure out how to drive it.\"* and it reads the on-device manual and takes it from there. Works with any agent that can make HTTP reque Info.plist version is 1.0 (build 1); GitHub tag is v1.98.26.",
+      "downloadURL": "https://github.com/OpenMinis/iCTRL/releases/download/v1.98.26/iCTRLUITests-Runner.ipa",
+      "size": 1891134
     },
     {
       "name": "iCTRL",
@@ -172,10 +172,10 @@
         {
           "version": "1.0.0",
           "buildVersion": "1",
-          "date": "2026-10-26T15:06:32+00:00",
-          "localizedDescription": "Upstream v1.98.16 (stable). An AI-friendly iOS/iPadOS automation service. Tell your agent *\"My iPhone is running iCTRL at <ip>:8200 — figure out how to drive it.\"* and it reads the on-device manual and takes it from there. Works with any agent that can make HTTP reque Info.plist version is 1.0.0 (build 1); GitHub tag is v1.98.16.",
-          "downloadURL": "https://github.com/OpenMinis/iCTRL/releases/download/v1.98.16/iCTRL.ipa",
-          "size": 8832078,
+          "date": "2026-12-24T02:43:16+00:00",
+          "localizedDescription": "Upstream v1.98.26 (stable). An AI-friendly iOS/iPadOS automation service. Tell your agent *\"My iPhone is running iCTRL at <ip>:8200 — figure out how to drive it.\"* and it reads the on-device manual and takes it from there. Works with any agent that can make HTTP reque Info.plist version is 1.0.0 (build 1); GitHub tag is v1.98.26.",
+          "downloadURL": "https://github.com/OpenMinis/iCTRL/releases/download/v1.98.26/iCTRL.ipa",
+          "size": 8841295,
           "minOSVersion": "16.0"
         }
       ],
@@ -186,13 +186,31 @@
         }
       ],
       "version": "1.0.0",
-      "versionDate": "2026-10-26T15:06:32+00:00",
-      "versionDescription": "Upstream v1.98.16 (stable). An AI-friendly iOS/iPadOS automation service. Tell your agent *\"My iPhone is running iCTRL at <ip>:8200 — figure out how to drive it.\"* and it reads the on-device manual and takes it from there. Works with any agent that can make HTTP reque Info.plist version is 1.0.0 (build 1); GitHub tag is v1.98.16.",
-      "downloadURL": "https://github.com/OpenMinis/iCTRL/releases/download/v1.98.16/iCTRL.ipa",
-      "size": 8832078
+      "versionDate": "2026-12-24T02:43:16+00:00",
+      "versionDescription": "Upstream v1.98.26 (stable). An AI-friendly iOS/iPadOS automation service. Tell your agent *\"My iPhone is running iCTRL at <ip>:8200 — figure out how to drive it.\"* and it reads the on-device manual and takes it from there. Works with any agent that can make HTTP reque Info.plist version is 1.0.0 (build 1); GitHub tag is v1.98.26.",
+      "downloadURL": "https://github.com/OpenMinis/iCTRL/releases/download/v1.98.26/iCTRL.ipa",
+      "size": 8841295
     }
   ],
   "news": [
+    {
+      "title": "iCTRL Runner: upstream v1.98.26",
+      "identifier": "upstream-stale-com.openminis.ictrl.uitests.xctrunner-v1.98.26",
+      "caption": "Upstream published v1.98.26 (stable) but the IPA Info.plist is still version 1.0 (build 1). SideStore will not offer a normal update — reinstall from this source to get the new binary.",
+      "date": "2026-12-24T02:43:16+00:00",
+      "notify": true,
+      "appID": "com.openminis.ictrl.uitests.xctrunner",
+      "url": "https://github.com/OpenMinis/iCTRL/releases/tag/v1.98.26"
+    },
+    {
+      "title": "iCTRL: upstream v1.98.26",
+      "identifier": "upstream-stale-com.openminis.ictrl-v1.98.26",
+      "caption": "Upstream published v1.98.26 (stable) but the IPA Info.plist is still version 1.0.0 (build 1). SideStore will not offer a normal update — reinstall from this source to get the new binary.",
+      "date": "2026-12-24T02:43:16+00:00",
+      "notify": true,
+      "appID": "com.openminis.ictrl",
+      "url": "https://github.com/OpenMinis/iCTRL/releases/tag/v1.98.26"
+    },
     {
       "title": "iCTRL Runner: upstream v1.98.16",
       "identifier": "upstream-stale-com.openminis.ictrl.uitests.xctrunner-v1.98.16",
